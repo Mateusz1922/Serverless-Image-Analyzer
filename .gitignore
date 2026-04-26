@@ -3,3 +3,18 @@ __pycache__/
 *.pyc
 volume/
 .env
+
+# Lokalne katalogi robocze
+.terraform/
+
+# Pliki stanu (często zawierają wrażliwe dane!)
+*.tfstate
+*.tfstate.backup
+*.tfstate.lock.info
+
+# Pliki zmiennych (często zawierają hasła/klucze)
+*.tfvars
+*.tfvars.json
+
+# Pliki logów
+crash.log
