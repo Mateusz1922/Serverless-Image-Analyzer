@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  localstack:
+    container_name: localstack_main
+    image: localstack/localstack:3.0.0
+    ports:
+      - "127.0.0.1:4566:4566"            # Główny endpoint dla wszystkich usług
+      - "127.0.0.1:4510-4559:4510-4559"  # Porty dla usług zewnętrznych
+    environment:
+      - ACTIVATE_PRO = 0
+      - LOCALSTACK_API_KEY=
+      - SERVICES=s3,lambda,dynamodb      # Wybieramy usługi, których chcemy użyć
+      - DEBUG=1
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - "./volume:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock" # Potrzebne, by LocalStack mógł odpalać Twoje Lambdy w Dockerze
