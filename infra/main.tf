@@ -31,4 +31,9 @@ resource "aws_dynamodb_table" "metadata_table" {
     name = "ImageID"
     type = "S"
   }
+
+  timeouts {
+    create = "1m"
+    update = "1m"
+  }
 }
